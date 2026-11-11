@@ -37,6 +37,8 @@ rd_keepout                                # rebuild the keep-out mask from keepo
 - **Costmaps:** the two filtered 2D scans everywhere, the Velodyne cloud in the local costmap only.
 - **Maps:** a map is a pgm + yaml pair; keep-out zones are polygons in `keepout_zones.yaml` rendered to a mask.
   The active map is a pointer file. The console's Maps tab drives all of it.
+  The repository ships a synthetic `demo` map; a robot keeps its own maps outside the repository in `$RD_MAPS_DIR`
+  (`/mnt/data/maps`), next to its landmarks, routes and taught tag poses.
 - **Landmarks:** named poses with optional tasks (a checkpoint, a task sentence, when it is done). The voice
   assistant and the route runner use the same store.
 

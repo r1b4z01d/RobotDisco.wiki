@@ -28,6 +28,11 @@ ros2 launch rd_face face.launch.py sim_mode:=true     # headless renderer on /fa
 ros2 topic pub --once /face/set_person_name std_msgs/msg/String "{data: 'Alex'}"     # name the person in view
 ```
 
+**Faces on a screen are not learned.** A stranger is enrolled only when the RealSense depth shows a head standing in
+front of its background. A face that is part of one flat surface (a television or a picture, also seen at an angle),
+or whose real width is not a face's, is skipped (`rd_face/liveness.py`). Known people are still recognised anywhere.
+The depth image is subscribed only while a stranger is in view.
+
 All GL drawing happens on the main thread: drawing from executor threads, where the context is not current, gives
 a black window while the logs look healthy.
 

@@ -14,6 +14,13 @@ ros2 launch rd_sim sim.launch.py vla_backend:=smolvla vla_ckpt:=<run>     # with
 
 Then open the console on port 8092.
 
+## Which map
+
+The repository carries only `demo`, a synthetic three-room map. The sim builds its walls from the active map of the
+maps folder, which is `$RD_MAPS_DIR` if set and the package's `maps/` otherwise. To simulate your own space, point
+`RD_MAPS_DIR` at a folder with your map and its `active_map` file. Unset it for `colcon test`: the tests expect the
+demo map.
+
 ## Rules that save an afternoon
 
 - **Start the sim before the stack, every time.** The stack seeds AMCL at the spawn pose; a sim whose robot has

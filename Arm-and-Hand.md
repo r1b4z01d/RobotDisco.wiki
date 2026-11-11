@@ -15,6 +15,11 @@ The UR driver's controller manager is always running, under the `/ur5e` namespac
 remote control). `ArmPower` powers the arm up through the dashboard, clears a protective stop or fault, and
 resends the control program.
 
+**Calibration.** Each UR has its own factory kinematics. Extract them once with the arm powered
+(`ros2 launch ur_calibration calibration_correction.launch.py robot_ip:=<arm> target_filename:=/mnt/data/ur5e_calibration.yaml`);
+when that file exists (`arm.kinematics_file` in `robot.yaml`) the driver, the robot model and MoveIt all use it.
+Until then the nominal UR5e is used and the driver warns that it does not match.
+
 **Planned motion** goes through MoveIt on the whole-robot model: the chassis, lidars, platform and hand are
 obstacles, and a keep-out box over the body stops anything passing above it. OMPL is the default planner; Isaac ROS
 cuMotion is available with `cumotion:=true`.
