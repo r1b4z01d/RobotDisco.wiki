@@ -1,0 +1,44 @@
+# Arm and Hand
+
+```
+ros2 launch rd_arm arm.launch.py                         # robot
+ros2 launch rd_arm arm.launch.py sim_mode:=true          # mock arm, fake dashboard, fake hand
+ros2 service call /arm/power rd_interfaces/srv/ArmPower "{command: 1}"     # STATUS 0, POWER_ON 1, POWER_OFF 2, UNLOCK 3, SHUTDOWN 4
+ros2 action send_goal /wave rd_interfaces/action/Wave "{motion: wave, return_to: home}" --feedback
+ros2 service call /hand/close std_srvs/srv/Trigger
+ros2 topic pub /hand/curls std_msgs/msg/Float32MultiArray "{data: [0.5, 0.5, 0.5, 0]}"
+```
+
+## The arm
+
+The UR driver's controller manager is always running, under the `/ur5e` namespace, in headless mode (PolyScope in
+remote control). `ArmPower` powers the arm up through the dashboard, clears a protective stop or fault, and
+resends the control program.
+
+**Planned motion** goes through MoveIt on the whole-robot model: the chassis, lidars, platform and hand are
+obstacles, and a keep-out box over the body stops anything passing above it. OMPL is the default planner; Isaac ROS
+cuMotion is available with `cumotion:=true`.
+
+**The `Wave` action** plans to a recording's first sample, plays the recording as one trajectory with a finger
+wiggle, and plans back to `home`, `start`, or nowhere. Recorded motions are JSON files; named poses are in
+`config/poses.yaml`.
+
+**Streaming** (`/arm/stream`, then `/arm/target_pose` or `/arm/target_joints`) is how policies and teleop move the
+arm: IK once per new target, then a critically damped follower at 125 Hz with velocity and acceleration limits.
+The limits matter: an earlier version stepped the joints from rest to speed in one tick and the UR stopped with
+C157 (collision detected) three seconds into a policy run.
+
+## The hand
+
+The AmazingHand has four fingers (index, middle, ring, thumb) of two servos each, driven by an ESP32 on the tool flange. `hand_node` talks to
+it over UDP with a liveness probe and exposes `/hand/curls`, `/hand/offsets` (abduction), `/hand/state` and
+open / close / wiggle services. The firmware and CAD are in `firmware/AmazingHand` (a submodule).
+
+The hand is powered from the UR's tool connector at **12 V**. Nothing in the software sets that voltage;
+PolyScope keeps it.
+
+## Safety
+
+- Clear the area before powering the arm; a wave sweeps well outside the robot's footprint.
+- HALT on the console cancels navigation, a running policy, a wave and speech, and stops arm streaming. The UR's own emergency stop is the real one.
+- After a protective stop, find out why before unlocking.

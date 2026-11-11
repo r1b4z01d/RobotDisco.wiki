@@ -1,0 +1,38 @@
+# Web Console
+
+`rd_manager` is the one console: FastAPI and rclpy in one process, on port 8092 on the robot and 8081 on the GPU
+box.
+
+```
+manager --port 8092                                              # the robot
+manager --port 8081 --no-ros --robot-url http://<robot>:8092     # the GPU box: data tabs local, robot tabs remote
+ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
+```
+
+| Tab | What it does |
+|---|---|
+| Live | the 2D map with pose, scans and costmaps, and the 3D view (robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad, HALT; a text box that talks to the voice assistant as if it had been heard |
+| Maps | SLAM a new map or continue one, a drawing editor, keep-out zones, activate a map |
+| Landmarks | named places with a photo and the tasks that happen there |
+| Routes | the route editor and runner: waypoints with pauses, speech and policy runs |
+| Folks | the people the face knows: rename, delete, reset the greeting, wink |
+| Panels | a live preview of the LED matrix panels |
+| Services | supervisor units: start, stop, restart, logs |
+| VLA Teleop | power and home the arm, the three policy cameras, run a checkpoint on a task |
+| Hand | finger curls, abduction, speed, gestures, presets |
+| Datasets, Models, Evals | LeRobot datasets, training runs and eval records (mostly used on the GPU box) |
+
+The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
+
+## Under the hood
+
+| File | Does |
+|---|---|
+| `server.py` | every HTTP route; `/ws` streams pose, navigation state and scans at 5 Hz |
+| `ros_bridge.py` | the live state and the actions; subscribes to cameras, scans, clouds and TF only while a page needs them |
+| `routes.py` | the route format and its runner over FollowWaypoints, `RunPolicy` and `Say` |
+| `supervisor.py` | supervisord over XML-RPC |
+| `panels.py` | one shared connection to the WLED's pixel stream, relayed to every open tab |
+| `static/` | the pages; three.js is vendored, nothing loads from the internet |
+
+The console has no login. It is meant for an isolated robot network; do not expose it.

@@ -1,0 +1,65 @@
+# Troubleshooting
+
+Problems that actually happened, and what they were.
+
+## First: do not trust "done"
+
+A node reporting success says the software ran. It does not say pixels lit or sound came out. Before calling a
+physical output working, check it independently: grab the screen, record the speaker with the robot's own
+microphone, compare odometry with a lidar, or go and look.
+
+## Base
+
+| Symptom | Cause and fix |
+|---|---|
+| Unit RUNNING but the robot will not drive and there is no odometry | One late RoboClaw reply deactivated the wheel hardware. Fixed by the retry patch and `hardware_watchdog`; if it recurs, `sudo supervisorctl restart rd_base`. |
+| Robot creeps forward on the first press of the deadman after a reboot | Stale pad state republished by the joystick driver. `joy_guard` holds each control at rest until it has really moved. |
+| Deadman does nothing | The button numbers differ between Bluetooth and the 2.4 GHz receiver; `gamepad:` in `robot.yaml` must match the link in use. |
+| `Failed to enable FIFO mode: -110` on `ttyTHS1` | Something opened the port below 9600 baud. Reset the UART clock (see `provision/README.md`). |
+
+## Navigation
+
+| Symptom | Cause and fix |
+|---|---|
+| Nav2 never becomes active after boot | It is waiting for an initial pose. Give one from the Live tab or show it a taught AprilTag. |
+| Nav2 bringup aborts shortly after a cold boot | The clock jumped when network time arrived, and the costmaps timed out waiting for a transform. The costmaps now wait longer and a saved clock is restored at boot. |
+| Obstacles drawn too close or too far in front | The S1's range fault; check the `scan_range_offset` log for the correction it is applying. |
+| The robot refuses a doorway it fits through | Inflation. The local costmap's `cost_scaling_factor` controls how fast cost falls off from obstacles. |
+| No `scan_filtered` | The scan filters need TF; `rd_base` (robot_state_publisher) must be running. |
+| AprilTags not detected | Light. Also check the Isaac AprilTag container is up in `rd_perception`. |
+| Mapping started but the map does not appear | slam_toolbox is a lifecycle node and needs its lifecycle manager; check the `rd_slam` log. |
+
+## Arm
+
+| Symptom | Cause and fix |
+|---|---|
+| Arm will not move, dashboard says PROTECTIVE_STOP | `ArmPower` UNLOCK, after finding out what it hit. |
+| Protective stop C157 seconds into a policy run | Targets stepped too fast for the servo loop. The streamer now limits velocity and acceleration. |
+| Hand silent | Check its liveness on `/hand/state` and that the tool connector supplies 12 V. |
+| cuMotion fails every plan with `INVALID_INITIAL_CSPACE_POSITION` | Its base frame must be MoveIt's planning frame (`base_link`); it does not transform the planning scene. |
+
+## Face, voice, audio
+
+| Symptom | Cause and fix |
+|---|---|
+| Face window black | GL calls from a thread without the context. All drawing is on the main thread now. |
+| `Say` succeeds, no sound | Wrong sink (`aplay` under PipeWire) or the sink is muted; the console shows volume and mute. |
+| The assistant ignores typed text | Text on `/voice/text_in` needs the wake phrase; the console's box adds it. |
+| "System program problem detected" after boot | apport reporting old crash files; the `display` phase turns it off. |
+
+## Policies
+
+| Symptom | Cause and fix |
+|---|---|
+| A run times out before its first step | The server was loading a checkpoint. Selecting the checkpoint already loaded is now a no-op, and a real switch gets four minutes. |
+| The arm pauses at regular intervals during a run | Chunk refills on the request path. Use `--prefetch` (see [[Policies (VLA)|Policies]]). |
+| The policy drives the arm somewhere absurd | Wrong pose frame (`ur_base` vs `ur_base_link`) or camera crops that differ from the dataset's. |
+| Recordings are `.npz`, not LeRobot datasets | The runner is not under the LeRobot venv's Python. |
+
+## Launches and processes
+
+| Symptom | Cause and fix |
+|---|---|
+| A launch ignores Ctrl-C / SIGINT | Started with `&` from a non-interactive shell. Use `provision/tools/launch_bg.sh`. |
+| Nodes survive their launch | The launch was killed hard. Stop launches with SIGINT to the launch process only. |
+| Launch tests fail only when run together | Shared ROS domain and fixed ports; run packages sequentially. |

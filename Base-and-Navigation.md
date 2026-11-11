@@ -1,0 +1,55 @@
+# Base and Navigation
+
+## The base (`rd_base`)
+
+```
+ros2 launch rd_base base.launch.py                                  # robot
+ros2 launch rd_base base.launch.py sim_mode:=true joystick:=false   # mock hardware
+```
+
+A ros2_control diff-drive controller on the RoboClaw, a twist_mux for the three command sources, the Nav2
+collision monitor, and the gamepad. Odometry is `/diff_cont/odom` and the `odom -> base_link` transform.
+
+**Driving by gamepad:** hold RB (the deadman) and use the stick; LB is turbo. Nothing moves unless RB is held.
+The pad goes through `joy_guard`, because the joystick driver keeps republishing a pad's last state after the
+pad has gone away, which once drove the base forward on the first press of the deadman after a reboot.
+
+**The RoboClaw link.** The board talks packet serial on the Jetson's header UART (see [[Hardware]]). The vendored
+driver carries patches (`provision/patches/`): a baud-rate parameter, reading a reply until the line goes quiet,
+two attempts per exchange and tolerance for half a second of failures. If the link stays down for 5 s,
+`hardware_watchdog` ends the launch and supervisor starts a fresh one, because ros2_control never reactivates a
+hardware component that reported an error. Probe tools are in `provision/tools/`
+(`roboclaw_probe_uart.py`, `roboclaw_crc_soak.py`, `uart_loopback.py`).
+
+Never open a `ttyTHS*` port below 9600 baud: the Tegra driver then fails every later open with
+`Failed to enable FIFO mode: -110` until the UART clock is reset.
+
+## Navigation (`rd_nav`)
+
+```
+ros2 launch rd_nav nav.launch.py          # localisation (map server + AMCL) + Nav2
+ros2 launch rd_nav slam.launch.py         # mapping instead of localisation
+ros2 action send_goal /go_to_landmark rd_interfaces/action/GoToLandmark "{landmark: hallway}" --feedback
+rd_keepout                                # rebuild the keep-out mask from keepout_zones.yaml
+```
+
+- **Controller:** MPPI as `FollowPath`; the older DWB tuning is kept as `FollowPathDWB` for comparison.
+- **Costmaps:** the two filtered 2D scans everywhere, the Velodyne cloud in the local costmap only.
+- **Maps:** a map is a pgm + yaml pair; keep-out zones are polygons in `keepout_zones.yaml` rendered to a mask.
+  The active map is a pointer file. The console's Maps tab drives all of it.
+- **Landmarks:** named poses with optional tasks (a checkpoint, a task sentence, when it is done). The voice
+  assistant and the route runner use the same store.
+
+### Getting a pose
+
+Nav2 waits for an initial pose after a start. Three ways to give one:
+
+1. the console's Live tab (click and drag on the map);
+2. an **AprilTag**: `tag_corrector` relocates the robot whenever a taught tag is seen. Teach the tags once from a
+   known pose with `ros2 service call /tag_corrector/teach_landmarks std_srvs/srv/Trigger`;
+3. the Isaac ROS occupancy-grid localizer (optional, see [[Perception]]).
+
+### Making a map
+
+Start mapping from the Maps tab: it stops AMCL's unit and starts `rd_slam` (slam_toolbox). Drive the robot with
+the gamepad, watch the map grow on the Live tab, save, then activate the new map.
