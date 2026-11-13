@@ -15,7 +15,10 @@
 | Face | portrait display | HDMI / DP |
 | LED panels | two matrix panels (64x48 in all) on a WLED controller | network |
 | Audio | USB audio adapter and amplifier, USB microphone | USB |
-| Gamepad | 8BitDo Ultimate 2C | Bluetooth or its 2.4 GHz receiver |
+| Gamepad | 8BitDo Ultimate 2C, drives the base | Bluetooth or its 2.4 GHz receiver |
+| Arm teleop | 3Dconnexion SpaceMouse (wireless receiver), Elgato Stream Deck (15 keys) | USB |
+| Battery | 10S10P lithium-ion pack, 42 V full | |
+| Battery monitor | ESP32 + INA228 on the pack (`firmware/RD_Battery_Monitor`) | Wi-Fi, a JSON datagram four times a second |
 | GPU box | RTX 4090 workstation: training, Isaac Sim, a second console | Ethernet |
 
 Everything sits on one isolated robot subnet with no route to the internet; provisioning needs a second uplink.

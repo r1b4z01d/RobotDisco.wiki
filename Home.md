@@ -24,6 +24,7 @@ recognition and greeting, voice, the web console. A full policy run on the real 
 | set up a Jetson from scratch | [[Provisioning]] |
 | start, stop and update the robot's software | [[Services and Deploy]] |
 | drive it from a browser | [[Web Console]] |
+| record demonstrations and train a policy | [[Teleop and Recording]], [[Policies (VLA)|Policies]] |
 | work on one subsystem | [[Base and Navigation]], [[Perception]], [[Arm and Hand]], [[Policies (VLA)|Policies]], [[Face, Voice and Audio|Face Voice and Audio]] |
 | run it in Isaac Sim | [[Simulation]] |
 | fix something that broke | [[Troubleshooting]] |

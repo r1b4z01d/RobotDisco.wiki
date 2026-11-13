@@ -18,11 +18,12 @@ ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 | Folks | the people the face knows: rename, delete, reset the greeting, wink |
 | Panels | a live preview of the LED matrix panels |
 | Services | supervisor units: start, stop, restart, logs |
-| VLA Teleop | power and home the arm, the three policy cameras, run a checkpoint on a task |
+| VLA Teleop | the teleop and recording page: SpaceMouse on/off, REC / SAVE / DISCARD, freedrive, cameras, exposure, crops, ratings (see [[Teleop and Recording]]); the arm / hand / policy page is one link away |
 | Hand | finger curls, abduction, speed, gestures, presets |
-| Datasets, Models, Evals | LeRobot datasets, training runs and eval records (mostly used on the GPU box) |
+| Datasets, Models, Evals | LeRobot datasets (import from the robot, train), training runs (send a checkpoint to the robot) and eval records; mostly used on the GPU box |
 
-The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
+The header shows the speaker's volume and, once the battery monitor is sending, the pack's percentage, voltage
+and current. The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
 
 ## Under the hood
 

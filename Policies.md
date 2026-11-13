@@ -11,6 +11,29 @@ ros2 action send_goal /run_policy rd_interfaces/action/RunPolicy \
 python3 -m rd_vla.infer_server --backend fake          # the server alone (no ROS)
 ```
 
+## The loop
+
+```
+teleoperate and record  ->  copy the dataset to the GPU box  ->  train  ->  send the checkpoint to the robot  ->  run it
+     (robot, [[Teleop and Recording]])        (console, Datasets tab)    (Models tab)      (Models tab, "-> robot")      (RunPolicy)
+```
+
+Recording is on its own page: [[Teleop and Recording]].
+
+## Training and moving things (GPU box console)
+
+- **Import a dataset from the robot:** Datasets tab, "add", the dataset's name on the robot. It is copied with rsync
+  over ssh from the robot's data disk.
+- **Train:** the dataset's Train button. SmolVLA is a fine-tune of `lerobot/smolvla_base`; the run goes to
+  `outputs/train/<dataset>_smolvla[_n]` with a log the Models tab follows. It runs under the LeRobot venv's Python
+  (`/opt/vla/bin/python`, or `$RD_VLA_PYTHON`), in a systemd user unit with a memory cap, one run at a time.
+  Re-grasp stretches flagged while recording are oversampled when they are rare (`trainers/train_regrasp.py`).
+- **Send a checkpoint to the robot:** the model's "-> robot" button copies the newest checkpoint's
+  `pretrained_model` folder (about 0.9 GB) to the robot and makes it the one the robot serves.
+
+A 30-step run on an RTX 4090 with batch size 4 takes a few seconds and is a good way to check the path before a
+real run of several hours.
+
 ## The contract
 
 | | Shape | Meaning |

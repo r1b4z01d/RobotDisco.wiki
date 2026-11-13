@@ -15,6 +15,7 @@
 - [[Perception]]
 - [[Arm and Hand]]
 - [[Policies (VLA)|Policies]]
+- [[Teleop and Recording]]
 - [[Face, Voice and Audio|Face Voice and Audio]]
 
 **More**
