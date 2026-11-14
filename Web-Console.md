@@ -11,7 +11,7 @@ ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 
 | Tab | What it does |
 |---|---|
-| Live | the 2D map with pose, scans and costmaps, and the 3D view (robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad, HALT; a text box that talks to the voice assistant as if it had been heard |
+| Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad, HALT; a text box that talks to the voice assistant as if it had been heard |
 | Maps | SLAM a new map or continue one, a drawing editor, keep-out zones, activate a map |
 | Landmarks | named places with a photo and the tasks that happen there |
 | Routes | the route editor and runner: waypoints with pauses, speech and policy runs |
