@@ -50,7 +50,7 @@ row 2   open the hand | open finger 1 | 2 | 3 | 4          (held)
 row 3   close the hand | close finger 1 | 2 | 3 | 4        (held; after a save: 1..5 stars for 30 s)
 ```
 
-Fingers are numbered as they sit on the hand, thumb first.
+Fingers are numbered as they sit on the hand, thumb first: 1 thumb, 2 index, 3 middle, 4 pinky.
 
 ## Without the page
 

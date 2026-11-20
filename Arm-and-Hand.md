@@ -35,7 +35,7 @@ C157 (collision detected) three seconds into a policy run.
 
 ## The hand
 
-The AmazingHand has four fingers (index, middle, ring, thumb) of two servos each, driven by an ESP32 on the tool flange. `hand_node` talks to
+The AmazingHand has four fingers of two servos each (servos 1-2 the index, 3-4 the middle finger, 5-6 the pinky, 7-8 the thumb; the four curl channels are in that order), driven by an ESP32 on the tool flange. `hand_node` talks to
 it over UDP with a liveness probe and exposes `/hand/curls`, `/hand/offsets` (abduction), `/hand/state` and
 open / close / wiggle services. The firmware and CAD are in `firmware/AmazingHand` (a submodule).
 
