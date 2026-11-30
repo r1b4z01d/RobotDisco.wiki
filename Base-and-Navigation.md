@@ -29,6 +29,25 @@ current and temperature over UDP. `battery_monitor` publishes them as `/battery`
 header, and has the robot say so when the pack is low and again, every five minutes, when it is nearly empty. The
 pack's voltages are in `robot.yaml` under `battery`. Ask it: "Robot Disco, how is your battery".
 
+### Odometry check
+
+When the robot's idea of how far it drove or turned is off, localisation has to fight it on every move. The Backdoor
+page (click the console's title) has an **Odometry check** card that measures the error and corrects it:
+
+1. Stow the arm and give the robot 3 m of clear floor with walls in view.
+2. **Drive straight** (2 m is the default). Mark the floor at a point on the robot before the run, tape from the mark
+   to the same point afterwards, type the distance in and press **Use**. With no tape at hand, *Use the lidars' figure*
+   takes the distance the lidars measured (good to a centimetre or two).
+3. **Spin** two turns. The lidars lay the scan after the spin over the scan before it and report how far the robot
+   really turned.
+4. **Apply and restart the base** writes the three corrections (left and right wheel radius, wheel separation) and
+   restarts the base so the wheels use them. Set the robot's pose again, then repeat both moves to confirm: the
+   differences should be within about half a percent. A five turn spin gives a finer number once two turns are close.
+
+The moves are driven by the wheels alone, below the gamepad and the browser pad in priority; the stop zone, the arm
+guard, HALT and STOP on the card all end them. The numbers live in `/mnt/data/odom_calibration.yaml` on the robot and
+every run is logged to `/mnt/data/outputs/odom_check.jsonl`. *Reset* puts all three back to 1.0.
+
 ## Navigation (`rd_nav`)
 
 ```
