@@ -66,6 +66,22 @@ rd_keepout                                # rebuild the keep-out mask from keepo
 - **Landmarks:** named poses with optional tasks (a checkpoint, a task sentence, when it is done). The voice
   assistant and the route runner use the same store.
 
+### Doors
+
+The robot is 64 cm wide and about a metre long, and a house door is about 80 cm: it has to go through square and
+centred. With the **door pass** on, a narrow opening on a route is taken on purpose rather than by luck:
+
+1. Nav2 drives to about a metre before the door.
+2. The robot finds the two door jambs in its lidar scans, which tell it where the middle of the opening really is and
+   which way the wall runs.
+3. It lines up on the door's axis and drives straight through at walking pace, holding the middle, then carries on
+   to the goal.
+
+If the door cannot be seen, something stands in it, or it is too narrow, the robot does not try: Nav2 takes over as
+before. The gamepad, HALT and the stop zone work throughout.
+
+Switch it on the Backdoor page (*door pass*, for the session) or in `robot.yaml` (`base.door_pass`, for good).
+
 ### Getting a pose
 
 Nav2 waits for an initial pose after a start. Three ways to give one:
