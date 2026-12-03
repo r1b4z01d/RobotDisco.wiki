@@ -48,12 +48,13 @@ brain answers: rules first, then a language model with the skills as tools.
 |---|---|
 | clock, weather, news | the forecast location is `site:` in `robot.yaml` |
 | music, volume | plays files from the data disk (ffplay, or `gst-play-1.0` where ffmpeg has no ffplay) |
-| Home Assistant | lights and switches, if a URL and token are configured |
+| Home Assistant | lights and switches, once its address and a token are set on the console's Backdoor page |
 | navigation | "go to the hallway" -> `GoToLandmark` |
 | landmark tasks | "pick up Tigger" -> drive to the task's landmark, then `RunPolicy` |
 
 The language model is Claude when an API key is present, otherwise a local Ollama model (on the GPU box if
-reachable, else the small one on the robot). Keys go in `~/.robot_face/voice.env`, not in the repository.
+reachable, else the small one on the robot). Keys go in `~/.robot_face/voice.env`, not in the repository; the
+Home Assistant address, token and spoken names are written there by the Backdoor page's Home Assistant card.
 
 ```
 ros2 topic pub --once /voice/text_in std_msgs/msg/String "{data: 'robot disco what time is it'}"
