@@ -24,7 +24,7 @@ hardware component that reported an error. Probe tools are in `provision/tools/`
 Never open a `ttyTHS*` port below 9600 baud: the Tegra driver then fails every later open with
 `Failed to enable FIFO mode: -110` until the UART clock is reset.
 
-**The battery.** A small board on the pack (an ESP32 with an INA228, `firmware/RD_Battery_Monitor`) sends voltage,
+**The battery.** A small board on the pack (a D1 mini with an INA228, `firmware/RD_Battery_Monitor`) sends voltage,
 current and temperature over UDP. `battery_monitor` publishes them as `/battery`, shows them in the console's
 header, and has the robot say so when the pack is low and again, every five minutes, when it is nearly empty. The
 pack's voltages are in `robot.yaml` under `battery`. Ask it: "Robot Disco, how is your battery".
