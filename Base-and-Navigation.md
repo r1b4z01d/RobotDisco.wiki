@@ -80,7 +80,7 @@ centred. With the **door pass** on, a narrow opening on a route is taken on purp
 If the door cannot be seen, something stands in it, or it is too narrow, the robot does not try: Nav2 takes over as
 before. The gamepad, HALT and the stop zone work throughout.
 
-Switch it on the Backdoor page (*door pass*, for the session) or in `robot.yaml` (`base.door_pass`, for good).
+Switch it and set its run-up, speed, widest opening and time limit in the Backdoor page's *Doors* section: *Save* keeps them on the robot and they are in use at the next door (`robot.yaml` `base.door_pass` is the switch's value until something is saved).
 
 ### Getting a pose
 
