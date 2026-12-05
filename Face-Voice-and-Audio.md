@@ -22,6 +22,27 @@ tab names them.
 The greeting: hello by name through `Say`, plus a `Wave`; a wink for someone who was here within the hour; and a
 beating heart on the LED matrix panels for anyone it knows.
 
+### Expressions
+
+The console's Backdoor page has an *Expressions* section with three lists: **Face** (the wink and the fifteen mouth
+gestures), **Panels** (the heart, the sound effect, the Christmas tree and ten pictures) and **Tail** (the arm's
+wave). Every row has a small picture, a switch for doing it by itself, and a trigger that does it now whatever the
+switch says. The switches are kept on the robot across restarts.
+
+| Panel picture | Comes up by itself |
+|---|---|
+| Tick / Cross | a drive or an arm task ends well / fails |
+| Question mark | it did not understand what was said |
+| Listening / Thinking | after its name while it waits for the rest / while it works out an answer |
+| Battery | for 5 s a minute at 15 % and under, filled to the charge |
+| Arrows | while the wheels turn: each side's chevrons run the way that side moves |
+| Zzz | after 10 minutes with nothing going on |
+| Stop | the stop zone holds the robot back, and after HALT |
+| Disco ball | while music plays (switched off to begin with: the panels already run a sound effect then) |
+
+A picture covers the panels' own effect only while it shows; afterwards they carry on as they were.
+
+
 ```
 ros2 launch rd_face face.launch.py                    # the GL window, face recognition
 ros2 launch rd_face face.launch.py sim_mode:=true     # headless renderer on /face/image
