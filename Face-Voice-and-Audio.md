@@ -47,7 +47,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | Tail | What the arm does |
 |---|---|
 | Wave | the recorded wave; by itself with the hello for someone it knows by name |
-| Palm up | holds the hand out flat, palm up, for five seconds |
+| Palm up | holds the hand out flat over the robot, palm up, for five seconds |
 | Raise the roof | palm up, pushed up and down four times |
 | Thumbs up | a fist with the thumb up, held for three seconds |
 | Point | the index finger out, pointing ahead (the arm's `point:<bearing>` points anywhere) |
@@ -57,7 +57,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | Count | a fist, then a finger more at a time, up to the hand's four |
 | Mirror | holds the hand up for half a minute; its fingers copy a hand held up to the camera (within about 1.3 m) |
 
-The gestures go on a click only. They are played over the robot's rear deck, inside its footprint, and are refused
+The gestures go on a click only. The hand is held out over the robot's own top, inside its footprint, and they are refused
 while the robot drives or while teleop or a policy has the arm (`rd_arm/gestures.py`, the arm package's README).
 
 
