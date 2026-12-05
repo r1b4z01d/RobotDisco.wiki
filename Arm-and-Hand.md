@@ -39,6 +39,12 @@ The AmazingHand has four fingers of two servos each (servos 1-2 the index, 3-4 t
 it over UDP with a liveness probe and exposes `/hand/curls`, `/hand/offsets` (abduction), `/hand/state` and
 open / close / wiggle services. The firmware and CAD are in `firmware/AmazingHand` (a submodule).
 
+**Gestures and the mirror.** The wave server also plays the tail's gestures by name (thumbs up, point, fist bump,
+high five and others: `rd_arm/gestures.py`), over the rear deck and checked against the body before the arm leaves.
+For `mirror` the arm holds the hand up and `rd_arm/mirror.py` copies the fingers of a hand held up to the camera,
+using MediaPipe's hand landmarker in its own venv (`provision/setup_handtrack.sh`). The camera is read and the tracker
+runs only while the mirror is on; no picture is kept. The arm package's README has the details.
+
 The hand is powered from the UR's tool connector at **12 V**. Nothing in the software sets that voltage;
 PolyScope keeps it.
 

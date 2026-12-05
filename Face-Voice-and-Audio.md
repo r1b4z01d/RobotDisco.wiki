@@ -55,6 +55,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | High five | holds the open hand up for ten seconds; slap it and it gives way |
 | Groove | the raised hand sways from side to side |
 | Count | a fist, then a finger more at a time, up to the hand's four |
+| Mirror | holds the hand up for half a minute; its fingers copy a hand held up to the camera (within about 1.3 m) |
 
 The gestures go on a click only. They are played over the robot's rear deck, inside its footprint, and are refused
 while the robot drives or while teleop or a policy has the arm (`rd_arm/gestures.py`, the arm package's README).

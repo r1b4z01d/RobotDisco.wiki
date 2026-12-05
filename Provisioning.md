@@ -39,7 +39,7 @@ Each phase can be run by name (`provision.sh udev`) and is safe to run again.
 | `groups`, `udev`, `sysctl` | device groups, udev rules, DDS receive buffers |
 | `data` | the data disk layout |
 | `workspace` | clone or update, submodules, patches, rosdep, `colcon build` |
-| `venvs` | the Python environments: LeRobot (`/opt/vla`), face recognition, Whisper, Kokoro |
+| `venvs` | the Python environments: LeRobot (`/opt/vla`), face recognition, Whisper, Kokoro, the hand tracker |
 | `audio` | the USB audio adapter as the default sink |
 | `llm` | Ollama on loopback with a small local model |
 | `display` | desktop autologin, no blanking, crash pop-ups off |
