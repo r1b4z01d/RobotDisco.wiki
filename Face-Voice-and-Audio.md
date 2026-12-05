@@ -37,7 +37,7 @@ switch says. The switches are kept on the robot across restarts.
 | Battery | for 5 s a minute at 15 % and under, filled to the charge |
 | Arrows | while the wheels turn: each side's chevrons run the way that side moves |
 | Zzz | after 10 minutes with nothing going on |
-| Stop | the stop zone holds the robot back, and after HALT |
+| Stop | something is inside the collision monitor's stop polygon (standing or driving), and after HALT |
 | Disco ball | while music plays (switched off to begin with: the panels already run a sound effect then) |
 
 A picture covers the panels' own effect only while it shows; afterwards they carry on as they were.
