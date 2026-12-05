@@ -26,21 +26,38 @@ beating heart on the LED matrix panels for anyone it knows.
 
 The console's Backdoor page has an *Expressions* section with three lists: **Face** (the wink and the fifteen mouth
 gestures), **Panels** (the heart, the sound effect, the Christmas tree and ten pictures) and **Tail** (the arm's
-wave). Every row has a small picture, a switch for doing it by itself, and a trigger that does it now whatever the
-switch says. The switches are kept on the robot across restarts.
+wave and its gestures), side by side and in alphabetical order. Every row has a small picture and a switch for doing
+it by itself; a click on the picture does it now, whatever the switch says, and hovering over a row says what it
+is. The switches are kept on the robot across restarts.
 
 | Panel picture | Comes up by itself |
 |---|---|
 | Tick / Cross | a drive or an arm task ends well / fails |
 | Question mark | it did not understand what was said |
 | Listening / Thinking | after its name while it waits for the rest / while it works out an answer |
-| Battery | for 5 s a minute at 15 % and under, filled to the charge |
-| Arrows | while the wheels turn: each side's chevrons run the way that side moves |
+| Battery | for 5 s a minute at 15 % and under, filled to the charge; and while it answers a question about its battery |
+| Arrows | while the wheels turn: each side's chevrons run the way that side moves (the panel the LED controller calls Left is on the robot's right side: the panels are named as seen facing the robot) |
 | Zzz | after 10 minutes with nothing going on |
 | Stop | something is inside the collision monitor's stop polygon (standing or driving), and after HALT |
-| Disco ball | while music plays (switched off to begin with: the panels already run a sound effect then) |
+| Sound, Christmas tree, Disco ball | while music plays: **one of the three**, picked with their radio buttons (the panels' own sound effect to begin with) |
 
-A picture covers the panels' own effect only while it shows; afterwards they carry on as they were.
+A picture covers the panels' own effect only while it shows; afterwards they carry on as they were. The pictures go
+to the LED controller as whole frames (DDP): sent packet by packet they tore.
+
+| Tail | What the arm does |
+|---|---|
+| Wave | the recorded wave; by itself with the hello for someone it knows by name |
+| Palm up | holds the hand out flat, palm up, for five seconds |
+| Raise the roof | palm up, pushed up and down four times |
+| Thumbs up | a fist with the thumb up, held for three seconds |
+| Point | the index finger out, pointing ahead (the arm's `point:<bearing>` points anywhere) |
+| Fist bump | holds a fist out for ten seconds; bump it and the fingers burst open |
+| High five | holds the open hand up for ten seconds; slap it and it gives way |
+| Groove | the raised hand sways from side to side |
+| Count | a fist, then a finger more at a time, up to the hand's four |
+
+The gestures go on a click only. They are played over the robot's rear deck, inside its footprint, and are refused
+while the robot drives or while teleop or a policy has the arm (`rd_arm/gestures.py`, the arm package's README).
 
 
 ```
