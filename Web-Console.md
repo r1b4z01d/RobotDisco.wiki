@@ -25,15 +25,17 @@ Live's 3D view has three presets under its layer switches, below Follow Robot, D
 
 Colours mean one thing everywhere (`static/system.css`, loaded by the console and every page in it): green is healthy or running, amber needs attention, red is a fault, grey is off or stopped. The same file names the two fonts, a sans-serif for words and a monospace for values, both with even-width digits.
 
-The header groups the views by what you are doing: Live, **Places** (Maps, Landmarks), Folks, **Skills** (Overview, VLA Teleop, Datasets, Models, Evals) and Services. The area of the view that is up shows its views; a click on another area opens the view last used there. Every view keeps its `#hash`. Backdoor has no tab: the title opens it.
+The header groups the views by what you are doing: **Live** (Inside, Outside), **Places** (Maps, Landmarks, Anchors), Folks, **Skills** (Overview, VLA Teleop, Datasets, Models, Evals) and Services. The area of the view that is up shows its views; a click on another area opens the view last used there. Every view keeps its `#hash`. Backdoor has no tab: the title opens it.
 
 Every on/off switch in the console is a **chip**: a rounded pill, an outline while it is off and filled while it is on (one rule in `static/system.css`). The header's **battery** is a cell that is as full as the pack with the percentage beside it; the voltage, the current and the temperature are on a card under it while the pointer is on it.
 
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
+| Live → Outside | the same view with the house's map put away: the robot, what its sensors see around it and the local costmap on a plain grid, and a GPS panel with the kind of fix, the satellites, the receiver's own error estimate and the path it has taken, north up, in metres from where it began. It only changes what is drawn: no map is activated and nothing restarts. The page is never given the position itself, and with one antenna there is no heading while the robot stands still. The path starts at the first fix good to 5 m |
 | Maps | SLAM a new map or continue one, a drawing editor, keep-out zones, activate a map |
 | Landmarks | named places with a photo and the tasks that happen there |
+| Anchors | the taught AprilTags that put the robot back on the map when a camera sees one: teach the tags in view, see which are in view now, forget one |
 | Routes | the route editor and runner: waypoints with pauses, speech and policy runs |
 | Folks | the people the face knows: rename, delete, reset the greeting, wink |
 | Panels | a live preview of the LED matrix panels |
