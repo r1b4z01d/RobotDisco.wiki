@@ -17,6 +17,8 @@ Live's **activity log** folds a problem that keeps repeating into one row: "Arm 
 
 The GPS chip is in the header only while the fix is good enough to mean something (within 10 m, so outdoors); the health list has the GPS line at all times. On a touch screen every button, tab and drop-down is at least 44 px to hit (`static/touch.css`, loaded by every page); with a mouse the tables stay dense.
 
+On Datasets and Evals the grip between the list and the player is dragged to give either more room (double-click for the usual split; kept per view in the browser). A column whose every row says the same thing (the task, the exposure, the landmark) is said once above the table and put away. The Evals rating column says how many of the model's runs are rated; a click on it brings those to the top.
+
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
