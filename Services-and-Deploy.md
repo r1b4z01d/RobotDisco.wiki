@@ -15,7 +15,7 @@ On the robot every launch is a supervisor unit, defined in `src/rd_bringup/servi
 | `rd_vla` | the policy runner | yes |
 | `vla_infer_server` | SmolVLA on the Orin, loopback only | no: the runner starts it for a run and stops it after five idle minutes |
 | `rd_audio`, `rd_face`, `rd_voice` | speech, the face, the voice assistant | yes |
-| `rd_gps` | the GPS receiver's driver and its state; it keeps trying while the receiver is unplugged | yes |
+| `rd_gps` | the GPS receiver's driver and its state, and the RTK corrections relay (an NTRIP client that feeds the receiver from the caster in `robot.yaml` `gps.rtk`; its login is the file `gps.rtk.login_file` on the robot only, and without it nothing connects); it keeps trying while the receiver is unplugged | yes |
 | `rd_manager` | the web console on port 8092 | yes |
 | `ollama` | the local fallback language model, loopback only | yes |
 

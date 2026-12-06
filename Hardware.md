@@ -18,7 +18,7 @@
 | Gamepad | 8BitDo Ultimate 2C, drives the base | Bluetooth or its 2.4 GHz receiver |
 | Arm teleop | 3Dconnexion SpaceMouse (wireless receiver), Elgato Stream Deck (15 keys) | USB |
 | Battery | 10S10P lithium-ion pack, 42 V full | |
-| GPS | Septentrio mosaic-X5 receiver with a Tallysman TW7972 antenna on the top plate's back right corner (`rd_gps`) | USB: a network link (the receiver is 192.168.3.1 on it) and two serial ports |
+| GPS | Septentrio mosaic-X5 receiver with a Tallysman TW7972 antenna on the top plate's back right corner (`rd_gps`). RTK corrections come from onocoy's nearest base station until the home's own base antenna is up, fetched by the robot because the receiver's USB link has no way to the internet | USB: a network link (the receiver is 192.168.3.1 on it) and two serial ports |
 | Battery monitor | Wemos D1 mini (ESP8266) + INA228 on the pack, with its own power switch (`firmware/RD_Battery_Monitor`) | Wi-Fi, a JSON datagram four times a second |
 | GPU box | RTX 4090 workstation: training, Isaac Sim, a second console | Ethernet |
 

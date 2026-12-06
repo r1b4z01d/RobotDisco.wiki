@@ -25,7 +25,7 @@ RobotDisco/
 | `rd_arm` | UR driver, MoveIt (OMPL, optional cuMotion), the hand node, `Wave`, `ArmPower`, the streamer |
 | `rd_vla` | inference server (SmolVLA), `RunPolicy`, the dataset recorder, teleop, checkpoint and eval registries |
 | `rd_audio` | the `Say` action (Kokoro TTS), the speaker sink watchdog, volume |
-| `rd_gps` | the GPS receiver through Septentrio's driver (`/gps/gpsfix`, `/gps/navsatfix`) and its state in words (`/gps/state`) |
+| `rd_gps` | the GPS receiver through Septentrio's driver (`/gps/gpsfix`, `/gps/navsatfix`) and its state in words (`/gps/state`); RTK corrections from an NTRIP caster handed to the receiver (`ntrip.py`, not a ROS node) |
 | `rd_face` | eyes and mouth, face recognition, the greeting, the LED panels |
 | `rd_voice` | Whisper ears, the wake phrase, the brain and its skills, landmark tasks |
 | `rd_manager` | the web console (FastAPI + rclpy in one process) |
