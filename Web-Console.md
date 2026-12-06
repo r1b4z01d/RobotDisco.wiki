@@ -21,6 +21,8 @@ On Datasets and Evals the grip between the list and the player is dragged to giv
 
 Delete and Forget are in each card's "⋯" menu (datasets, models, maps, landmarks, tags, people), each with its confirm; a table row keeps its `del` in reach, grey until the pointer is on it. Deleting episodes offers Undo for a few seconds (the version before is the dataset's `.bak`). The other deletes remove the files and cannot be taken back.
 
+Live's 3D view has three presets above its layer switches, Driving, Mapping and Debug: each presses the switches it names and leaves the rest. The line on the picture says what is the matter (the robot not on the map, a sensor with no data, a zone alert, what navigation is doing); the numbers (pose, point counts, TF and frame rates) are there only with Debug Numbers on. A camera tile with no picture says why.
+
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
