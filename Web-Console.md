@@ -23,7 +23,7 @@ ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 | Datasets, Models, Evals | LeRobot datasets (import from the robot, train), training runs (send a checkpoint to the robot) and eval records; mostly used on the GPU box |
 
 The header shows the speaker's volume and, once the battery monitor is sending, the pack's percentage, voltage
-and current. The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
+and current, and, once the GPS unit is running, the kind of fix and the satellites it uses (never the position). The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
 
 ## Under the hood
 
