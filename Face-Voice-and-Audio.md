@@ -59,8 +59,9 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 
 Groove and Raise the roof sway on the music's beat: `rd_audio`'s beat tracker hears what the robot is playing
 (or, when it plays nothing, the room through the microphone) and gives the tempo and where the beats fall on
-`/audio/beat`. From 90 to 180 BPM a sway takes two beats, the hand at one end of its swing on every beat, and
-smaller the faster the music. With no steady beat the two sway at their own speed. The tracker's readout and
+`/audio/beat`. From 90 to 180 BPM a Groove sway takes two beats, the hand at one end of its swing on every beat; Raise the
+roof pushes up on every beat (up to about 145 BPM, every other beat past that). Both get smaller the faster
+the music. The header's run length sets how long the two go on (their own length: about 10 and 6 seconds). With no steady beat the two sway at their own speed. The tracker's readout and
 its checkbox are at the right of the Expressions title bar: off, it listens to nothing.
 
 The gestures go on a click only. The hand is held out over the robot's own top, inside its footprint, and they are refused
