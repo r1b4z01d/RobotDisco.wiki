@@ -27,6 +27,8 @@ Colours mean one thing everywhere (`static/system.css`, loaded by the console an
 
 The header groups the views by what you are doing: Live, **Places** (Maps, Landmarks), Folks, **Skills** (Overview, VLA Teleop, Datasets, Models, Evals) and Services. The area of the view that is up shows its views; a click on another area opens the view last used there. Every view keeps its `#hash`. Backdoor has no tab: the title opens it.
 
+Every on/off switch in the console is a **chip**: a rounded pill, an outline while it is off and filled while it is on (one rule in `static/system.css`). The header's **battery** is a cell that is as full as the pack with the percentage beside it; the voltage, the current and the temperature are on a card under it while the pointer is on it.
+
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
