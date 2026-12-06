@@ -52,7 +52,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | Thumbs up | a fist with the thumb up and out to the side, held for three seconds |
 | Point | the index finger out, pointing ahead (the arm's `point:<bearing>` points anywhere) |
 | Fist bump | holds a fist out for ten seconds; bump it and the fingers burst open |
-| High five | holds the open hand up for ten seconds; slap it and it gives way |
+| High five | holds the open hand up for ten seconds; slap it and it tips towards your hand |
 | Groove | the raised hand sways from side to side, on the music's beat |
 | Count | a fist, then a finger more at a time, up to three |
 | Mirror | holds the hand up for half a minute; its fingers copy a hand held up to the camera (within about 1.3 m): how far each is curled, and how far they are spread apart |
