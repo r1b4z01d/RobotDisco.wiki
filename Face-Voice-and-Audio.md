@@ -26,9 +26,9 @@ beating heart on the LED matrix panels for anyone it knows.
 
 The console's Backdoor page has an *Expressions* section with three lists: **Face** (the wink and the fifteen mouth
 gestures), **Panels** (the heart, the sound effect, the Christmas tree and ten pictures) and **Tail** (the arm's
-wave and its gestures), side by side and in alphabetical order. Every row has a small picture and a switch for doing
-it by itself; a click on the picture does it now, whatever the switch says, and hovering over a row says what it
-is. The switches are kept on the robot across restarts.
+wave and its gestures), side by side and in alphabetical order. Every row has a small picture and its name; a click on the
+name switches doing it by itself on or off (underlined: on), a click on the picture does it now, whatever the switch
+says, and hovering over a row says what it is. The switches are kept on the robot across restarts.
 
 | Panel picture | Comes up by itself |
 |---|---|
@@ -47,12 +47,12 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | Tail | What the arm does |
 |---|---|
 | Wave | the recorded wave; by itself with the hello for someone it knows by name |
-| Palm up | holds the hand out flat over the robot, palm up, for five seconds |
-| Raise the roof | palm up, pushed up and down, on the music's beat |
+| Receive | holds the hand out flat over the robot, palm up, for ten seconds; put something in it and the hand closes on it and stays closed |
+| Raise the roof | palm up with the thumb out flat, pushed up and down, on the music's beat |
 | Thumbs up | a fist with the thumb up and out to the side, held for three seconds |
 | Point | the index finger out, pointing ahead (the arm's `point:<bearing>` points anywhere) |
-| Fist bump | holds a fist out for ten seconds; bump it and the fingers burst open |
-| High five | holds the open hand up for ten seconds; slap it and it tips towards your hand |
+| Fist bump | holds a fist out, palm down, for ten seconds; bump it and the fingers burst open |
+| High five | holds the open hand up for ten seconds; slap it and it goes up |
 | Groove | the raised hand sways from side to side, on the music's beat |
 | Count | a fist, then a finger more at a time, up to three |
 | Mirror | holds the hand up for half a minute; its fingers copy a hand held up to the camera (within about 1.3 m): how far each is curled, and how far they are spread apart |
@@ -62,7 +62,7 @@ Groove and Raise the roof sway on the music's beat: `rd_audio`'s beat tracker he
 `/audio/beat`. From 90 to 180 BPM a Groove sway takes two beats, the hand at one end of its swing on every beat; Raise the
 roof pushes up on every beat (up to about 145 BPM, every other beat past that). Both get smaller the faster
 the music. The header's run length sets how long the two go on (their own length: about 10 and 6 seconds). With no steady beat the two sway at their own speed. The tracker's readout and
-its checkbox are at the right of the Expressions title bar: off, it listens to nothing.
+its switch are at the right of the Expressions title bar: off, it listens to nothing.
 
 The gestures go on a click only. The hand is held out over the robot's own top, inside its footprint, and they are refused
 while the robot drives or while teleop or a policy has the arm (`rd_arm/gestures.py`, the arm package's README).
