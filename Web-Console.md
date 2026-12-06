@@ -9,9 +9,11 @@ manager --port 8081 --no-ros --robot-url http://<robot>:8092     # the GPU box: 
 ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 ```
 
+**HALT** is the red button at the top left of the header, in the same place on every view and above anything that opens over the page; Escape pressed twice does the same from anywhere in the console. It cancels driving, a route, a policy run, a gesture, speech and the arm stream and sends zero velocity. It only stops: nothing is resumed by pressing it again. A page opened in its own tab (the 3D view, the route editor, Backdoor) keeps its own HALT button.
+
 | Tab | What it does |
 |---|---|
-| Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad, HALT; a text box that talks to the voice assistant as if it had been heard |
+| Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
 | Maps | SLAM a new map or continue one, a drawing editor, keep-out zones, activate a map |
 | Landmarks | named places with a photo and the tasks that happen there |
 | Routes | the route editor and runner: waypoints with pauses, speech and policy runs |
