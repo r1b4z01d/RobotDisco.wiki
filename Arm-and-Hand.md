@@ -42,7 +42,7 @@ open / close / wiggle services. The firmware and CAD are in `firmware/AmazingHan
 **Gestures and the mirror.** The wave server also plays the tail's gestures by name (thumbs up, point, fist bump,
 high five and others: `rd_arm/gestures.py`), with the hand held out over the robot's top and every sample checked
 against the body before the arm leaves. The planner keeps the arm and the hand (a box in the URDF) out of two boxes,
-the body and the lidar on it at their real size plus 3 cm (`rd_arm/config/keepout.yaml`): anything else put on top
+the body, the lidar on it and the GPS antenna at their real size plus 3 cm (`rd_arm/config/keepout.yaml`): anything else put on top
 of the robot needs a box there.
 For `mirror` the arm holds the hand up and `rd_arm/mirror.py` copies the fingers of a hand held up to the camera,
 using MediaPipe's hand landmarker in its own venv (`provision/setup_handtrack.sh`). The camera is read and the tracker
