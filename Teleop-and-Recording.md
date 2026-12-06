@@ -52,6 +52,18 @@ row 3   close the hand | close finger 1 | 2 | 3 | 4        (held; after a save: 
 
 Fingers are numbered as they sit on the hand, thumb first: 1 thumb, 2 index, 3 middle, 4 pinky.
 
+While teleop is off the same keys are the robot's remote: teleop on, speaker mute, volume down and up, HALT, the
+microphone, six landmarks (press, then press again within three seconds to go) and the music's previous, play and
+next. After a policy run, PASS and FAIL come up for fifteen seconds.
+
+While a policy run has the arm, the keys that would take it away are refused and drawn dim: teleop on, HOME and
+switching freedrive on. HALT and the off key always work.
+
+The Backdoor page's *Stream Deck* section has one switch for the whole deck and a picture of its fifteen keys as they
+are now. Switched off, every key is dark and does nothing, HALT included, until it is switched on again; the choice is
+kept across restarts. The picture is only a picture: keys are pressed on the deck itself. With no deck plugged in it
+shows what the keys would be.
+
 ## Without the page
 
 ```

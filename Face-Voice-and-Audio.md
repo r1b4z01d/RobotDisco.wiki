@@ -28,7 +28,8 @@ The console's Backdoor page has an *Expressions* section with three lists: **Fac
 gestures), **Panels** (the heart, the sound effect, the Christmas tree and ten pictures) and **Tail** (the arm's
 wave and its gestures), side by side and in alphabetical order. Every row has a small picture and its name; a click on the
 name switches doing it by itself on or off (underlined: on), a click on the picture does it now, whatever the switch
-says, and hovering over a row says what it is. The switches are kept on the robot across restarts.
+says, and hovering over a row says what it is. A Tail picture moves the arm, so it asks first. The switches are kept on
+the robot across restarts.
 
 The Backdoor page's *WLED* section has the panel controller's own settings: on and off, the global brightness, effect,
 palette, colour, speed, intensity and its presets, with a link to the WLED's own page. The brightness is the WLED's

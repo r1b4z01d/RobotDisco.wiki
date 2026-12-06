@@ -63,7 +63,7 @@ microphone, compare odometry with a lidar, or go and look.
 | The puck does nothing | TELEOP is off, or the arm is not up (the page's pills say which). `python3 -m rd_vla.spacemouse` shows whether the puck is read at all. |
 | REC refuses | No dataset name or task, or teleop is off. The log line on the page says which. |
 | The crop sliders are greyed out | The dataset already has episodes; a crop is fixed per dataset. Choose a new dataset name. |
-| Stream Deck stays dark | The `streamdeck` package is missing from the teleop's Python environment, or the udev rule is not installed. The teleop's log says. |
+| Stream Deck stays dark | It is switched off in the Backdoor page's *Stream Deck* section, or the `streamdeck` package is missing from the teleop's Python environment, or the udev rule is not installed. The teleop's log says. |
 | Training dies at once with "No module named lerobot" | The run was started under a Python without LeRobot. The console uses `/opt/vla/bin/python` or `$RD_VLA_PYTHON`. |
 | A script next to a file called `datasets.py` cannot import Hugging Face `datasets` | A script's own folder comes first on Python's path. The training scripts live in their own folder for this reason. |
 
