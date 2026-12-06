@@ -30,6 +30,11 @@ wave and its gestures), side by side and in alphabetical order. Every row has a 
 name switches doing it by itself on or off (underlined: on), a click on the picture does it now, whatever the switch
 says, and hovering over a row says what it is. The switches are kept on the robot across restarts.
 
+The Backdoor page's *WLED* section has the panel controller's own settings: on and off, the global brightness, effect,
+palette, colour, speed, intensity and its presets, with a link to the WLED's own page. The brightness is the WLED's
+master brightness, so the pictures the robot draws follow it too; the console keeps the value and puts it back after
+the WLED restarts. An effect, palette or colour picked there lasts until the WLED restarts in its boot preset.
+
 | Panel picture | Comes up by itself |
 |---|---|
 | Tick / Cross | a drive or an arm task ends well / fails |
