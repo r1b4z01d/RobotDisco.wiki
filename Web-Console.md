@@ -25,7 +25,7 @@ Live's 3D view has three presets under its layer switches, below Follow Robot, D
 
 Colours mean one thing everywhere (`static/system.css`, loaded by the console and every page in it): green is healthy or running, amber needs attention, red is a fault, grey is off or stopped. The same file names the two fonts, a sans-serif for words and a monospace for values, both with even-width digits.
 
-The header groups the views by what you are doing: **Drive** (Live, VLA Teleop), **Places** (Maps, Landmarks), Folks, **Skills** (Overview, Datasets, Models, Evals) and Services. The area of the view that is up shows its views; a click on another area opens the view last used there. Every view keeps its `#hash`. Backdoor has no tab: the title opens it.
+The header groups the views by what you are doing: Live, **Places** (Maps, Landmarks), Folks, **Skills** (Overview, VLA Teleop, Datasets, Models, Evals) and Services. The area of the view that is up shows its views; a click on another area opens the view last used there. Every view keeps its `#hash`. Backdoor has no tab: the title opens it.
 
 | Tab | What it does |
 |---|---|
