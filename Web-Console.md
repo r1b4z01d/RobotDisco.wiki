@@ -13,6 +13,8 @@ ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 
 The **health indicator** at the right of the header is green, amber or red with a few words ("Base locked +2"). A click opens the list: driving, arm, hand, battery, cameras, map, services and GPS, each with what is the matter in plain words, the button that deals with it (Stow arm, Drive anyway, or the page that has the controls) and the raw message one click further. Grey means off or not in use. A locked base is in this list; the only bar across the page is the red one while the arm guard is overridden.
 
+Live's **activity log** folds a problem that keeps repeating into one row: "Arm unreachable since 13:23 · 140 times", with the button that leads to its controls and the last raw line under it on a click. Ordinary lines stay as they are.
+
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
