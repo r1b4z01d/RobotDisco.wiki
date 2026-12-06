@@ -15,6 +15,8 @@ The **health indicator** at the right of the header is green, amber or red with 
 
 Live's **activity log** folds a problem that keeps repeating into one row: "Arm unreachable since 13:23 · 140 times", with the button that leads to its controls and the last raw line under it on a click. Ordinary lines stay as they are.
 
+The GPS chip is in the header only while the fix is good enough to mean something (within 10 m, so outdoors); the health list has the GPS line at all times. On a touch screen every button, tab and drop-down is at least 44 px to hit (`static/touch.css`, loaded by every page); with a mouse the tables stay dense.
+
 | Tab | What it does |
 |---|---|
 | Live | the 3D view (map, pose, costmaps, robot model, TF, scans, the Velodyne cloud); click-to-go Nav2 goals, initial pose, the drive pad; a text box that talks to the voice assistant as if it had been heard |
