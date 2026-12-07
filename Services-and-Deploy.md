@@ -41,6 +41,39 @@ provision/deploy_to_rd.sh --restart-all
 It needs an ssh host named `RD`. Build directories, map working files and the robot's own landmark photos are
 excluded.
 
+## Settings kept from the console
+
+The Backdoor page's **Settings** section changes node parameters and `robot.yaml` values without editing the
+repository. What is changed there is kept beside the data, so a deploy does not touch it:
+
+| File | Holds | How it reaches the programs |
+|---|---|---|
+| `<data>/settings/params.yaml` | node parameters, an ordinary ROS parameters file with one section a node | `rd_bringup` registers a launch extension (`launch_ros.node_action`, `rd_bringup/kept_params.py`): every node a `ros2 launch` starts is handed the file last on its command line, so a kept value stands over the package's own YAML and the launch file's own values |
+| `<data>/settings/robot.yaml` | `robot.yaml` values, a flat list of `dotted.key: value` | `rd_bringup.config.load()` lays them over `config/robot.yaml`: only a key the file has, with a value of the same kind |
+
+What to know:
+
+- **Now and later.** A change is set on the running node at once and kept. A node that listens for changes (most of
+  Nav2) uses it straight away; a node that read the value once when it started uses it after its service restarts.
+  Nothing can tell from outside which kind a setting is, so the page names the service to restart. `robot.yaml`
+  values are read at start only.
+- **A refused value is not kept.** When the running node says no, the same value at its next start could stop it.
+- **Not reached by the file:** components loaded into a container (the Isaac ROS nodes, cuMotion) take the kept
+  values through their launch entries (`*kept('/apriltag')`); the console itself and the containers are set live only,
+  and the page says so.
+- **Never shown or changed there:** logins, tokens and keys, the weather's place, the GPS corrections settings, the
+  addresses of the household's other services, the hand's tool voltage and the data folder.
+- **Types.** A kept value keeps its parameter's type and text is always written in quotes. A file that holds anything
+  but plain values (a hand edit gone wrong) is handed to no node, and the page says so in red.
+- **Going back by hand:** delete the file (or a line of it) and restart the service. `RD_KEPT_PARAMS=""` or
+  `RD_ROBOT_OVERLAY=""` in a unit's environment switches one off altogether.
+- After a deploy that changes `rd_bringup/setup.py`, `rd_bringup` needs a `colcon build` on the robot: the extension
+  is an entry point.
+
+Routes: `GET /api/settings`, `GET /api/settings/node?node=/controller_server`, `GET /api/settings/changed`,
+`POST /api/settings/set {node, name, value}`, `POST /api/settings/reset {node, name}`. The pseudo-node `robot.yaml`
+is the file.
+
 ## Stopping a launch by hand
 
 Signal the `ros2 launch` process only, with SIGINT. A signal to the whole process group kills the Nav2 nodes
