@@ -9,7 +9,7 @@ manager --port 8081 --no-ros --robot-url http://<robot>:8092     # the GPU box: 
 ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 ```
 
-**HALT** is the red button at the top left of the header, in the same place on every view and above anything that opens over the page; Escape pressed twice does the same from anywhere in the console. It cancels driving, a route, a policy run, a gesture, speech and the arm stream and sends zero velocity. It only stops: nothing is resumed by pressing it again. A page opened in its own tab (the 3D view, the route editor, Backdoor) keeps its own HALT button.
+**HALT** is the red button in the top right corner of the header, in the same place on every view and above anything that opens over the page; Escape pressed twice does the same from anywhere in the console. It cancels driving, a route, a policy run, a gesture, speech and the arm stream and sends zero velocity. It only stops: nothing is resumed by pressing it again. A page opened in its own tab (the 3D view, the route editor, Backdoor) keeps its own HALT button.
 
 The **health indicator** at the right of the header is green, amber or red with a few words ("Base locked +2"). A click opens the list: driving, arm, hand, battery, cameras, map, services and GPS, each with what is the matter in plain words, the button that deals with it (Stow arm, Drive anyway, or the page that has the controls) and the raw message one click further. Grey means off or not in use. A locked base is in this list; the only bar across the page is the red one while the arm guard is overridden.
 
