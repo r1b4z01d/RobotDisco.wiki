@@ -29,6 +29,26 @@ arm's pose, and a log.
 **Exposure:** lock it before recording so every frame of a dataset is exposed alike. Auto exposure meters the whole
 frame and changes as the hand enters the view.
 
+### Ask How It Went
+
+With the **Ask How It Went** chip on (in the Last saved card; off until you switch it on, and kept across restarts),
+the robot asks out loud when a take is saved and when a policy run ends: "How was that take, one to five?", then
+"Any notes?". Answer with no wake phrase.
+
+| You say | What is kept |
+|---|---|
+| a number, one to five | the stars: the take's in its dataset's `meta/annotations.json` (this page and Datasets), a run's in its `eval.json` (Evals) |
+| anything it cannot make out as a number | it asks once more, then leaves it unrated |
+| "skip" | nothing |
+| after "Any notes?": what you say next | the notes, as Whisper wrote them down; "no" is no notes |
+| nothing for 12 seconds | what was answered so far stands |
+
+An order said with the wake phrase ends the question and is carried out. Starting the next take or the next run
+ends it too. Nothing is asked with the microphone muted, about a run that never took a step, or about anything that
+ended while the chip was off. A take still being written when you answer gets its stars and notes once it is on disk.
+The Stream Deck's stars and the page's own stars and notes work as before; whichever comes last stands (voice notes
+on a run are added beside notes already typed).
+
 ## The SpaceMouse
 
 Read straight from Linux hidraw; no driver or Python package is needed, only the udev rule provisioning installs.

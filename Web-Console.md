@@ -40,7 +40,7 @@ Every on/off switch in the console is a **chip**: a rounded pill, an outline whi
 | Folks | the people the face knows: rename, delete, reset the greeting, wink |
 | Panels | a live preview of the LED matrix panels |
 | Services | supervisor units: start, stop, restart, logs |
-| VLA Teleop | the teleop and recording page: SpaceMouse on/off, REC / SAVE / DISCARD, freedrive, cameras, exposure, crops, ratings (see [[Teleop and Recording]]); the arm / hand / policy page is one link away |
+| VLA Teleop | the teleop and recording page: SpaceMouse on/off, REC / SAVE / DISCARD, freedrive, cameras, exposure, crops, ratings, and the Ask How It Went chip that has the robot ask by voice how each take and run went (see [[Teleop and Recording]]); the arm / hand / policy page is one link away |
 | Hand | finger curls, abduction, speed, gestures, presets |
 | Skills | one card per thing the robot can be asked to do, by its instruction: the success rate (of the model a spoken request runs, with how many runs it stands on and how many a person judged), the last runs as marks, the landmark task that asks for it, its data and each model's own score. The links open Datasets and Evals on the right entry |
 | Datasets, Models, Evals | LeRobot datasets (import from the robot, train), training runs (send a checkpoint to the robot) and eval records; mostly used on the GPU box |

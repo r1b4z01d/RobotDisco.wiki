@@ -113,3 +113,8 @@ ros2 topic pub --once /voice/text_in std_msgs/msg/String "{data: 'robot disco wh
 ```
 
 The console's Live tab has a text box that does the same and adds the wake phrase for you.
+
+**How did that go?** After a policy run or a recorded take the robot can ask for a rating of one to five and any
+notes, answered with no wake phrase (`rd_voice/debrief.py`; the manager decides when and keeps the answers,
+`rd_manager/after_run.py`). It is switched on with the Ask How It Went chip on the VLA Teleop page: see
+[[Teleop and Recording]]. Topics: `/voice/debrief` in, `/voice/debrief_result` out.
