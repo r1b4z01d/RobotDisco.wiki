@@ -54,6 +54,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 |---|---|
 | Wave | the recorded wave; by itself with the hello for someone it knows by name |
 | Receive | holds the hand out flat over the robot, palm up, for ten seconds; put something in it and the hand closes on it and stays closed |
+| Deliver | holds what is in the hand out over the robot, palm down, for ten seconds; tap the hand and it opens. Not tapped, it goes back still holding it |
 | Raise the roof | palm up with the thumb out flat, pushed up and down, on the music's beat |
 | Thumbs up | a fist with the thumb up and out to the side, held for three seconds |
 | Point | the index finger out, pointing ahead (the arm's `point:<bearing>` points anywhere) |
