@@ -35,7 +35,7 @@ microphone, compare odometry with a lidar, or go and look.
 |---|---|
 | Arm will not move, dashboard says PROTECTIVE_STOP | `ArmPower` UNLOCK, after finding out what it hit. |
 | Protective stop C157 seconds into a policy run | Targets stepped too fast for the servo loop. The streamer now limits velocity and acceleration. |
-| Hand silent | Check its liveness on `/hand/state` and that the tool connector supplies 12 V. |
+| Hand silent | Check its liveness on `/hand/state` and that the tool connector supplies 12 V. After a start (of the arm service, or the arm coming up) the hand node waits a minute and then cycles the supply by itself, up to three times; the arm service's log says so. After that, or for a hand that went quiet later: *Recover Hand* on the Robot page. `auto_recover` in Backdoor → Settings (the `hand` node) switches the automatic cycle off. |
 | cuMotion fails every plan with `INVALID_INITIAL_CSPACE_POSITION` | Its base frame must be MoveIt's planning frame (`base_link`); it does not transform the planning scene. |
 
 ## Face, voice, audio
