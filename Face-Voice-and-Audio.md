@@ -45,7 +45,7 @@ the WLED restarts. An effect, palette or colour picked there lasts until the WLE
 | Arrows | while the wheels turn: each side's chevrons run the way that side moves (the panel the LED controller calls Left is on the robot's right side: the panels are named as seen facing the robot) |
 | Zzz | after 10 minutes with nothing going on |
 | Stop | something is inside the collision monitor's stop polygon (standing or driving), and after HALT |
-| Number | with the arm's Count: 1, 2, 3, each as it is said and its finger comes up |
+| Number | with the arm's Count: 3, 2, 1, each as it is said and the fingers show it |
 | Sound, Christmas tree, Disco ball | while music plays: **one of the three**, picked with their radio buttons (the panels' own sound effect to begin with) |
 
 A picture covers the panels' own effect only while it shows; afterwards they carry on as they were. The pictures go
@@ -62,7 +62,7 @@ to the LED controller as whole frames (DDP): sent packet by packet they tore.
 | Fist bump | holds a fist out, palm down, for ten seconds; bump it and the fingers burst open |
 | High five | holds the open hand up for ten seconds; slap it and it goes up |
 | Groove | the raised hand sways from side to side, on the music's beat |
-| Count | a fist, then a finger more at a time, up to three, counted aloud ("one, two, three") with the same number on the LED panels |
+| Count | a count down: a fist, then three fingers, two, one, counted aloud ("three, two, one") with the same number on the LED panels |
 | Mirror | holds the hand up for half a minute; its fingers copy a hand held up to the camera (within about 1.3 m): how far each is curled, and how far they are spread apart |
 
 Groove and Raise the roof sway on the music's beat: `rd_audio`'s beat tracker hears what the robot is playing
