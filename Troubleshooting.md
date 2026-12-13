@@ -12,6 +12,7 @@ microphone, compare odometry with a lidar, or go and look.
 
 | Symptom | Cause and fix |
 |---|---|
+| Base will not move, the console's Driving row says "Held still: no scans from the back lidar" | The collision monitor stops the base when a lidar it waits for is silent. The S2E drops off the network now and then: check its power and Ethernet plugs. Its driver leaves after 10 s without a scan (`silent_restart_s` in robot.yaml) and is started again, so the scans return by themselves once the lidar answers; restart `rd_perception` if they have not after half a minute. |
 | Unit RUNNING but the robot will not drive and there is no odometry | One late RoboClaw reply deactivated the wheel hardware. Fixed by the retry patch and `hardware_watchdog`; if it recurs, `sudo supervisorctl restart rd_base`. |
 | Robot creeps forward on the first press of the deadman after a reboot | Stale pad state republished by the joystick driver. `joy_guard` holds each control at rest until it has really moved. |
 | Deadman does nothing | The button numbers differ between Bluetooth and the 2.4 GHz receiver; `gamepad:` in `robot.yaml` must match the link in use. |
