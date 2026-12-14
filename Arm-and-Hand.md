@@ -11,6 +11,8 @@ ros2 topic pub /hand/curls std_msgs/msg/Float32MultiArray "{data: [0.5, 0.5, 0.5
 
 ## The arm
 
+![The UR5e reaching for a toy on a shelf, the hand open](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/pick.jpg)
+
 The UR driver's controller manager is always running, under the `/ur5e` namespace, in headless mode (PolyScope in
 remote control). `ArmPower` powers the arm up through the dashboard, clears a protective stop or fault, and
 resends the control program.
@@ -34,6 +36,8 @@ The limits matter: an earlier version stepped the joints from rest to speed in o
 C157 (collision detected) three seconds into a policy run.
 
 ## The hand
+
+<img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/hand.jpg" width="240" align="right" alt="The back of the AmazingHand on the arm's flange, with its small display">
 
 The AmazingHand has four fingers of two servos each (servos 1-2 the index, 3-4 the middle finger, 5-6 the pinky, 7-8 the thumb; the four curl channels are in that order), driven by an ESP32 on the tool flange. `hand_node` talks to
 it over UDP with a liveness probe and exposes `/hand/curls`, `/hand/offsets` (abduction), `/hand/state` and

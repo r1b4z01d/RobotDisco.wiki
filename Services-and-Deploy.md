@@ -5,6 +5,8 @@
 On the robot every launch is a supervisor unit, defined in `src/rd_bringup/services/` and installed by
 `provision.sh services`. Supervisor's own web page is on port 9999; the console's Services tab shows the same.
 
+![The console's Services tab: every unit with its state, uptime and start, stop, restart and log buttons](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/console-services.jpg)
+
 | Unit | Runs | At boot |
 |---|---|---|
 | `rd_base` | controller manager, twist_mux, collision monitor, gamepad | yes |

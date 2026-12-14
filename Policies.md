@@ -22,6 +22,8 @@ Recording is on its own page: [[Teleop and Recording]].
 
 ## Training and moving things (GPU box console)
 
+![The Models tab: each trained checkpoint with its policy, dataset, steps and size, and the button that sends it to the robot](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/console-models.jpg)
+
 - **Import a dataset from the robot:** Datasets tab, "add", the dataset's name on the robot. It is copied with rsync
   over ssh from the robot's data disk.
 - **Train:** the dataset's Train button. SmolVLA is a fine-tune of `lerobot/smolvla_base`; the run goes to

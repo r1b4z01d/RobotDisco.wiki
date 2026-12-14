@@ -1,5 +1,7 @@
 # Hardware
 
+<img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/robot.webp" width="260" align="right" alt="The robot: a wheelchair base, the body with the screen and LED panels, the lidar on top, the UR5e with the hand on the rear deck">
+
 | Part | What | Link |
 |---|---|---|
 | Robot PC | NVIDIA Jetson AGX Orin devkit, JetPack 7.2.1, root on NVMe | |

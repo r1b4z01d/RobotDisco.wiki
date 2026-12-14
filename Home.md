@@ -1,5 +1,7 @@
 # Robot Disco
 
+![Robot Disco in the living room: the face on its front screen, the LED panels on its sides, the arm behind](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/robot-disco.jpg)
+
 Robot Disco is a home-built mobile manipulator: a differential-drive base carrying a UR5e arm with an 8-DOF
 [AmazingHand](https://github.com/r1b4z01d/AmazingHand), an animated face, a microphone and a speaker. It maps and
 navigates a home, recognises the people it meets and greets them, answers by voice, and runs learned

@@ -51,6 +51,8 @@ on a run are added beside notes already typed).
 
 ## The SpaceMouse
 
+![The robot's top: the SpaceMouse and the Stream Deck beside the lidar](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/top.jpg)
+
 Read straight from Linux hidraw; no driver or Python package is needed, only the udev rule provisioning installs.
 `python3 -m rd_vla.spacemouse` prints the axes and buttons without moving anything.
 

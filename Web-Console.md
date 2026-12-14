@@ -9,6 +9,10 @@ manager --port 8081 --no-ros --robot-url http://<robot>:8092     # the GPU box: 
 ros2 launch rd_manager manager.launch.py sim_mode:=true          # the rig
 ```
 
+![The Datasets tab: the datasets on the left, a dataset's episodes with their ratings, and an episode replayed from its three cameras](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/console-datasets.jpg)
+
+*The Datasets tab on 2026-12-06; the header has been rearranged since.*
+
 **HALT** is the red button in the top right corner of the header, in the same place on every view and above anything that opens over the page; Escape pressed twice does the same from anywhere in the console. It cancels driving, a route, a policy run, a gesture, speech and the arm stream and sends zero velocity. It only stops: nothing is resumed by pressing it again. A page opened in its own tab (the 3D view, the route editor, Backdoor) keeps its own HALT button.
 
 The **health indicator** at the right of the header is green, amber or red with a few words ("Base locked +2"). A click opens the list: driving, arm, hand, battery, cameras, map, services and GPS, each with what is the matter in plain words, the button that deals with it (Stow arm, Drive anyway, or the page that has the controls) and the raw message one click further. Grey means off or not in use. A locked base is in this list; the only bar across the page is the red one while the arm guard is overridden.
@@ -48,6 +52,10 @@ Every on/off switch in the console is a **chip**: a rounded pill, an outline whi
 
 The header shows the speaker's volume and, once the battery monitor is sending, the pack's percentage, voltage
 and current, and, once the GPS unit is running, the kind of fix and the satellites it uses (never the position). The activity bar at the bottom shows what the robot is doing and the outcome of the last request.
+
+![The Evals tab: the models on the left with their runs and success rates, a model's runs with pass or fail, a rating and notes](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/console-evals.jpg)
+
+*The Evals tab on 2026-12-06.*
 
 ## Under the hood
 

@@ -15,6 +15,8 @@ Playback uses `paplay`: under PipeWire, `aplay`'s default device ignores the cho
 
 ## Face (`rd_face`)
 
+![The face on the portrait display: two eyes and a mouth](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/face.jpg)
+
 An OpenGL window on the portrait display: eyes that follow whoever is in view, a mouth driven by the speech, idle
 gestures. Face recognition (ArcFace, in its own venv) keeps a gallery that learns strangers; the console's Folks
 tab names them.
@@ -24,8 +26,12 @@ beating heart on the LED matrix panels for anyone it knows.
 
 ### Expressions
 
+![The Backdoor's Expressions section: the face's gestures, the panel pictures and the arm's gestures in three lists](https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/console-expressions.jpg)
+
+*The Expressions section on 2026-12-06 (the header has changed since, and Number is newer).*
+
 The console's Backdoor page has an *Expressions* section with three lists: **Face** (the wink and the fifteen mouth
-gestures), **Panels** (the heart, the sound effect, the Christmas tree and ten pictures) and **Tail** (the arm's
+gestures), **Panels** (the heart, the sound effect, the Christmas tree and eleven pictures) and **Tail** (the arm's
 wave and its gestures), side by side and in alphabetical order. Every row has a small picture and its name; a click on the
 name switches doing it by itself on or off (underlined: on), a click on the picture does it now, whatever the switch
 says, and hovering over a row says what it is. A Tail picture moves the arm, so it asks first. The switches are kept on
@@ -36,17 +42,19 @@ palette, colour, speed, intensity and its presets, with a link to the WLED's own
 master brightness, so the pictures the robot draws follow it too; the console keeps the value and puts it back after
 the WLED restarts. An effect, palette or colour picked there lasts until the WLED restarts in its boot preset.
 
-| Panel picture | Comes up by itself |
-|---|---|
-| Tick / Cross | a drive or an arm task ends well / fails |
-| Question mark | it did not understand what was said |
-| Listening / Thinking | after its name while it waits for the rest / while it works out an answer |
-| Battery | for 5 s a minute at 15 % and under, filled to the charge; and while it answers a question about its battery |
-| Arrows | while the wheels turn: each side's chevrons run the way that side moves (the panel the LED controller calls Left is on the robot's right side: the panels are named as seen facing the robot) |
-| Zzz | after 10 minutes with nothing going on |
-| Stop | something is inside the collision monitor's stop polygon (standing or driving), and after HALT |
-| Number | with the arm's Count: 3, 2, 1, each as it is said and the fingers show it |
-| Sound, Christmas tree, Disco ball | while music plays: **one of the three**, picked with their radio buttons (the panels' own sound effect to begin with) |
+| | Panel picture | Comes up by itself |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/tick.gif" height="64" alt="tick"> <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/cross.gif" height="64" alt="cross"> | Tick / Cross | a drive or an arm task ends well / fails |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/question.gif" height="64" alt="question"> | Question mark | it did not understand what was said |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/listening.gif" height="64" alt="listening"> <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/thinking.gif" height="64" alt="thinking"> | Listening / Thinking | after its name while it waits for the rest / while it works out an answer |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/battery.gif" height="64" alt="battery"> | Battery | for 5 s a minute at 15 % and under, filled to the charge; and while it answers a question about its battery |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/arrows.gif" height="64" alt="arrows"> | Arrows | while the wheels turn: each side's chevrons run the way that side moves (the panel the LED controller calls Left is on the robot's right side: the panels are named as seen facing the robot) |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/zzz.gif" height="64" alt="zzz"> | Zzz | after 10 minutes with nothing going on |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/stop.gif" height="64" alt="stop"> | Stop | something is inside the collision monitor's stop polygon (standing or driving), and after HALT |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/number.png" height="64" alt="number"> | Number | with the arm's Count: 3, 2, 1, each as it is said and the fingers show it |
+| <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/sound.gif" height="64" alt="sound"> <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/tree.gif" height="64" alt="tree"> <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/disco.gif" height="64" alt="disco"> | Sound, Christmas tree, Disco ball | while music plays: **one of the three**, picked with their radio buttons (the panels' own sound effect to begin with) |
+
+The heart, for anyone the face knows: <img src="https://raw.githubusercontent.com/wiki/r1b4z01d/RobotDisco/images/panels/heart.gif" height="64" alt="heart">
 
 A picture covers the panels' own effect only while it shows; afterwards they carry on as they were. The pictures go
 to the LED controller as whole frames (DDP): sent packet by packet they tore.
